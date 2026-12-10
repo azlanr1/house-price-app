@@ -6,13 +6,13 @@ import os
 
 import joblib
 from sklearn.datasets import fetch_california_housing
-from sklearn.ensemble import RandomForestRegressor
+from sklearn.ensemble import GradientBoostingRegressor
 from sklearn.metrics import mean_absolute_error, r2_score
 from sklearn.model_selection import train_test_split
 
 MODEL_DIR = os.getenv("MODEL_DIR", "model")
 MODEL_PATH = os.path.join(MODEL_DIR, "model.joblib")
-MODEL_VERSION = "v1"
+MODEL_VERSION = "v2"
 
 
 def main() -> None:
@@ -24,7 +24,7 @@ def main() -> None:
     )
 
     # --- Final task: swap this for GradientBoostingRegressor and set MODEL_VERSION = "v2" ---
-    model = RandomForestRegressor(n_estimators=100, max_depth=12, n_jobs=-1, random_state=42)
+        model = GradientBoostingRegressor(n_estimators=300, learning_rate=0.1, max_depth=5, random_state=42)
     model.fit(X_train, y_train)
 
     preds = model.predict(X_test)
