@@ -24,7 +24,7 @@ def main() -> None:
     )
 
     # --- Final task: swap this for GradientBoostingRegressor and set MODEL_VERSION = "v2" ---
-        model = GradientBoostingRegressor(n_estimators=300, learning_rate=0.1, max_depth=5, random_state=42)
+    model = GradientBoostingRegressor(n_estimators=300, learning_rate=0.1, max_depth=5, random_state=42)
     model.fit(X_train, y_train)
 
     preds = model.predict(X_test)
